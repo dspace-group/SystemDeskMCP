@@ -43,16 +43,6 @@ class InterventionPointSpec(BaseModel):
 # Shared helpers
 # --------------------------------------------------------------------------------------------------
 
-def _get_module_configuration(ecu_configuration, definition_name: str, required: bool = True):
-    module = ecu_configuration.GetModuleConfigurationByDefinitionName(definition_name, False)
-    if module is None and required:
-        raise PermanentError(
-            f"The ECU configuration '{ecu_configuration.Name}' has no {definition_name} module configuration.",
-            error_code=ErrorCode.AUTOSAR_ELEMENT_NOT_FOUND,
-        )
-    return module
-
-
 def _short_name(element) -> Optional[str]:
     return None if element is None else element.ShortName
 
@@ -139,7 +129,7 @@ def _access_of(point, service) -> Optional[str]:
 # --------------------------------------------------------------------------------------------------
 
 def _read_runnables(ecu_configuration) -> list[dict[str, Any]]:
-    rte_configuration = _get_module_configuration(ecu_configuration, "Rte", required=False)
+    rte_configuration = ecu_configuration.GetModuleConfigurationByDefinitionName("Rte", False)
     entries = []
     for component in _flat_view_components(ecu_configuration):
         for event in _rte_events(component):
@@ -158,7 +148,7 @@ def _read_runnables(ecu_configuration) -> list[dict[str, Any]]:
 
 
 def _read_os_tasks(ecu_configuration) -> list[dict[str, Any]]:
-    os_configuration = _get_module_configuration(ecu_configuration, "Os", required=False)
+    os_configuration = ecu_configuration.GetModuleConfigurationByDefinitionName("Os", False)
     if os_configuration is None:
         return []
     return [

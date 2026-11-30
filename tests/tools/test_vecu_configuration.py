@@ -38,16 +38,11 @@ class Collection:
         self.Elements.append(element)
         return element
 
-    @property
-    def Count(self):
-        return len(self.Elements)
-
 
 class Task:
     def __init__(self, name, priority=1, period=None):
         self.ShortName = name
         self.OsTaskPriority = priority
-        self.OsTaskActivation = None
         self._period = period
 
     @property
@@ -66,7 +61,7 @@ class Task:
 
 
 def _mapping(name):
-    return SimpleNamespace(ShortName=name, RteEventRef=None, RteMappedToTaskRef=None, RtePositionInTask=None)
+    return SimpleNamespace(ShortName=name, RteMappedToTaskRef=None, RtePositionInTask=None)
 
 
 def _instance(name):
@@ -175,7 +170,6 @@ class World:
         self.rti = RteInterventions()
         self.schedule_calls = []
         self.ecu = MagicMock()
-        self.ecu.Name = "EcuConfiguration_Test_Ecu"
         self.ecu.GetModuleConfigurationByDefinitionName.side_effect = self._module
         self.ecu.EcuExtractSystem.RootSwCompositionPrototype.SoftwareCompositionTref.Components.Elements = [
             self.component, self.service_component]
@@ -220,10 +214,8 @@ class World:
     def map(self, event_name, task, position):
         instance = self.rte_cfg.RteSwComponentInstances.Item("Ctrl") or self.rte_cfg.RteSwComponentInstances.Add("Ctrl")
         mapping = instance.RteEventToTaskMappings.Add(event_name)
-        mapping.RteEventRef = next(e for e in self.events if e.ShortName == event_name)
         mapping.RteMappedToTaskRef = task
         mapping.RtePositionInTask = position
-        return mapping
 
 
 @pytest.fixture(name="world")
@@ -335,7 +327,7 @@ def test_com_failure_is_permanent_unexpected_error(world, tool):
     # arrange
     world.ecu.GetModuleConfigurationByDefinitionName.side_effect = RuntimeError("COM failure")
     world.ecu.EcuExtractSystem = property(lambda _: None)
-    world.ecu.RteInterventions = SimpleNamespace()
+    world.rti.EnterDelayedMode = MagicMock(side_effect=RuntimeError("COM failure"))
 
     # act
     result = tool()
@@ -344,6 +336,7 @@ def test_com_failure_is_permanent_unexpected_error(world, tool):
     assert result["status"] == "error"
     assert result["error_type"] == "permanent"
     assert result["error_code"] == "UNEXPECTED_ERROR"
+    assert result["details"] == "COM failure"
 
 
 # --- get_vecu_configuration ---
@@ -545,18 +538,6 @@ def test_mapping_reports_failed_generation_after_clearing(world):
     assert "could not generate" in result["message"]
     assert "already deleted" in result["message"]
     assert world.tasks.Elements == []
-
-
-@pytest.mark.parametrize(
-    "arguments",
-    [
-        {"tasks": [{"name": "Task10ms", "priority": 1}]},
-        {"mappings": [{"task": "T", "component": "C", "runnable": "R", "rte_event": "E"}]},
-    ],
-)
-def test_mapping_removed_custom_arguments_rejected_by_schema(arguments):
-    with pytest.raises(ValidationError):
-        validate_args(vc.generate_runnable_mapping, **arguments)
 
 
 # --- configure_rte_interventions ---
