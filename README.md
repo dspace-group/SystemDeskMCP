@@ -96,7 +96,7 @@ For end-to-end smoke tests against an existing SystemDesk installation, use the
 - `validate_autosar(output_format="markdown" | "json", timeout=120)`
 - `get_or_create_vecu(vecu_name=None, reuse_existing_vecu=False, component_path=None, system_name=None, predefined_ecu_configuration="Default ECU Configuration for V-ECU FMUs (FMI 3.0)", generate_dap_for_atomic_ports=None, generate_dap_for_root_composition_ports=None, create_runnable_mapping=True, rte_calibration_support=None, rte_simulation_logging=None, rte_measurement_support=None, auto_configure_and_generate=False, timeout=240)`
 - `get_vecu_configuration(vecu_name=None, include=None, timeout=120)`
-- `configure_runnable_mapping(tasks=None, mappings=None, vecu_name=None, timeout=240)`
+- `generate_runnable_mapping(vecu_name=None, timeout=240)`
 - `configure_rte_interventions(vecu_name=None, intervention_points=None, access="dap", enable=True, timeout=240)`
 - `generate_vecu_bsw(vecu_name=None, timeout=240)`
 - `export_vecu_fmu(vecu_name=None, target_directory=None, timeout=600)`
@@ -181,7 +181,7 @@ Notes:
 
 - `src/systemdesk_mcp/server.py`: imports the tools package and starts the stdio server
 - `src/systemdesk_mcp/tools/`: domain-specific tool implementations
-- `src/systemdesk_mcp/tools/vecu_configuration.py`: vECU inspection, runnable mapping, and RTE intervention tools
+- `src/systemdesk_mcp/tools/vecu_configuration.py`: vECU inspection, runnable mapping generation, and RTE intervention tools
 - `src/systemdesk_mcp/tools/__init__.py`: imports for domain-specific module registration
 - `src/systemdesk_mcp/mcp_app.py`: shared FastMCP instance and server instructions
 - `src/systemdesk_mcp/runtime.py`: shared COM connection, worker thread, timeouts, cleanup, and tool logging
