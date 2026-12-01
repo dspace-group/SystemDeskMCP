@@ -242,7 +242,7 @@ def test_import_autosar_file_schema_error(app, tmp_path):
     # assert
     assert result["status"] == "error"
     assert result["error_type"] == "permanent"
-    assert result["error_code"] == "IMPORT_REJECTED"
+    assert result["error_code"] == "SYSTEMDESK_OPERATION_FAILED"
     assert result["details"] == "[Info] Preparing\n  [Info] Validating\n    [Error] Invalid element\n  [Error] Import failed"
     active_project.AutosarProjectFiles.GetOrAdd.assert_called_once_with(str(arxml_file))
     active_project.Serializer.ReadAutosarProjectFiles.assert_called_once_with([autosar_project_file])
@@ -268,7 +268,7 @@ def test_import_autosar_file_error_details_skip_trace_messages(app, tmp_path):
     result = autosar.import_autosar_file(file_path=str(arxml_file))
 
     # assert
-    assert result["error_code"] == "IMPORT_REJECTED"
+    assert result["error_code"] == "SYSTEMDESK_OPERATION_FAILED"
     assert result["details"] == "[Info] Preparing\n  [Error] Import failed"
 
 

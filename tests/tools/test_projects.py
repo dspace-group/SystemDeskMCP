@@ -70,7 +70,7 @@ def test_create_project_success(app, tmp_path):
     app.CreateProject.return_value = created_project
 
     # act
-    result = projects.create_project(project_path=str(project_dir), project_name=project_name)
+    result = projects.create_project(project_directory=str(project_dir), project_name=project_name)
 
     # assert
     assert result["status"] == "success"
@@ -82,22 +82,22 @@ def test_create_project_success(app, tmp_path):
     created_project.Save.assert_called_once()
 
 
-@pytest.mark.parametrize("project_path", VALID_ABSOLUTE_DIRS)
-def test_create_project_absolute_path_accepted_by_schema(project_path):
-    validate_args(projects.create_project, project_path=project_path, project_name="MyECU")
+@pytest.mark.parametrize("project_directory", VALID_ABSOLUTE_DIRS)
+def test_create_project_absolute_path_accepted_by_schema(project_directory):
+    validate_args(projects.create_project, project_directory=project_directory, project_name="MyECU")
 
 
-@pytest.mark.parametrize("project_path", INVALID_ABSOLUTE_DIRS)
-def test_create_project_non_absolute_path_rejected_by_schema(project_path):
+@pytest.mark.parametrize("project_directory", INVALID_ABSOLUTE_DIRS)
+def test_create_project_non_absolute_path_rejected_by_schema(project_directory):
     with pytest.raises(ValidationError):
-        validate_args(projects.create_project, project_path=project_path, project_name="MyECU")
+        validate_args(projects.create_project, project_directory=project_directory, project_name="MyECU")
 
 
 @pytest.mark.parametrize("project_name", ["", "a/b", "a\\b", "a:b", "a*b", "a?b"])
 def test_create_project_invalid_name_rejected_by_schema(project_name):
     with pytest.raises(ValidationError):
         validate_args(
-            projects.create_project, project_path="C:\\Projects", project_name=project_name
+            projects.create_project, project_directory="C:\\Projects", project_name=project_name
         )
 
 

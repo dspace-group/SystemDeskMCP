@@ -237,7 +237,8 @@ def get_vecu_configuration(
     Failure codes (error_type / error_code: condition):
     - permanent / SYSTEMDESK_NOT_RUNNING: start_systemdesk not called
     - permanent / NO_PROJECT_OPEN: no project currently open
-    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU
+    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU;
+      the error message contains a list of available V-ECUs if any.
     - permanent / VECU_SELECTION_REQUIRED: vecu_name omitted but the project has several V-ECUs;
       ask the user to choose one of the listed V-ECUs and call again with vecu_name
     - transient / TIMEOUT: reading the configuration timed out
@@ -311,7 +312,8 @@ def generate_runnable_mapping(
     Failure codes (error_type / error_code: condition):
     - permanent / SYSTEMDESK_NOT_RUNNING: start_systemdesk not called
     - permanent / NO_PROJECT_OPEN: no project currently open
-    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU
+    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU;
+      the error message contains a list of available V-ECUs if any.
     - permanent / VECU_SELECTION_REQUIRED: vecu_name omitted but the project has several V-ECUs;
       ask the user to choose one of the listed V-ECUs and call again with vecu_name
     - permanent / SYSTEMDESK_OPERATION_FAILED: SystemDesk could not clear the existing runnable mapping
@@ -490,7 +492,8 @@ def configure_rte_interventions(  # pylint: disable=too-many-locals
     Failure codes (error_type / error_code: condition):
     - permanent / SYSTEMDESK_NOT_RUNNING: start_systemdesk not called
     - permanent / NO_PROJECT_OPEN: no project currently open
-    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU
+    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU;
+      the error message contains a list of available V-ECUs if any.
     - permanent / VECU_SELECTION_REQUIRED: vecu_name omitted but the project has several V-ECUs;
       ask the user to choose one of the listed V-ECUs and call again with vecu_name
     - permanent / INVALID_ARGUMENTS: an intervention point is given twice

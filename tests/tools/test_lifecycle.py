@@ -73,6 +73,7 @@ def test_get_systemdesk_status_not_running():
     assert result["running"] is False
     assert result["project_open"] is False
     assert result["project_name"] is None
+    assert result["project_file"] is None
     assert result["project_modified"] is None
 
 
@@ -88,6 +89,7 @@ def test_get_systemdesk_status_running_no_project(app):
     assert result["running"] is True
     assert result["project_open"] is False
     assert result["project_name"] is None
+    assert result["project_file"] is None
     assert result["project_modified"] is None
 
 
@@ -96,6 +98,7 @@ def test_get_systemdesk_status_running_with_project(app, is_modified):
     # arrange
     active_project = MagicMock()
     active_project.Name = "MyProject"
+    active_project.Repository = r"C:\Projects\MyProject\MyProject.sdp"
     active_project.IsModified = is_modified
     app.ActiveProject = active_project
 
@@ -107,6 +110,7 @@ def test_get_systemdesk_status_running_with_project(app, is_modified):
     assert result["running"] is True
     assert result["project_open"] is True
     assert result["project_name"] == "MyProject"
+    assert result["project_file"] == r"C:\Projects\MyProject\MyProject.sdp"
     assert result["project_modified"] is is_modified
 
 
