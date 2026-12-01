@@ -65,7 +65,7 @@ def import_autosar_file(
     - permanent / SYSTEMDESK_NOT_RUNNING: start_systemdesk not called
     - permanent / FILE_NOT_FOUND: file not found
     - permanent / NO_PROJECT_OPEN: no project currently open
-    - permanent / IMPORT_REJECTED: SystemDesk rejected the file content (see details)
+    - permanent / SYSTEMDESK_OPERATION_FAILED: SystemDesk rejected the file content (see details)
     - transient / TIMEOUT: import timed out
     - permanent / UNEXPECTED_ERROR: import call failed
     """
@@ -88,7 +88,7 @@ def import_autosar_file(
             return error_response(
                 f"Failed to import AUTOSAR file '{file_path}'.",
                 error_type="permanent",
-                error_code=ErrorCode.IMPORT_REJECTED,
+                error_code=ErrorCode.SYSTEMDESK_OPERATION_FAILED,
                 # ID of "Preparing to read AUTOSAR project files" message, stable across SystemDesk versions
                 details=_get_last_message_details('Info(93,600,124)'),
             )
@@ -346,7 +346,7 @@ def export_project_to_autosar_file(
         pattern=ARXML_PATTERN,
         description=(
             "Absolute local or UNC path of the AUTOSAR file (.arxml) to write. "
-            "An existing file is overwritten. "
+            "Missing parent directories are created; an existing file is overwritten. "
             "Example: 'C:\\Projects\\MyECU\\Project.arxml'"
         ),
     )],

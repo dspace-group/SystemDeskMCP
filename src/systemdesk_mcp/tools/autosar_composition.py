@@ -189,14 +189,14 @@ class ConnectionOptions(BaseModel):
     single_connections_only: bool = Field(
         default=True,
         description=(
-            "True restricts matching to ports with exactly one possible connection. "
-            "False includes single and multiple connections, subject to SystemDesk rules; "
-            "to get both, call once with False. Example: False"
+            "true restricts matching to ports with exactly one possible connection. "
+            "false includes single and multiple connections, subject to SystemDesk rules; "
+            "to get both, call once with false. Example: false"
         ),
     )
     allow_closed_loop_connections: bool = Field(
         default=False,
-        description="Allow closed-loop connections during matching. Example: True",
+        description="Allow closed-loop connections during matching. Example: true",
     )
 
 
@@ -276,7 +276,7 @@ def connect_composition_ports(  # pylint: disable=too-many-arguments,too-many-po
     - permanent / INVALID_ARGUMENTS: unsupported strategy or invalid argument combination
     - transient / TIMEOUT: operation timed out
     - permanent / UNEXPECTED_ERROR: configuration, matching, or result readback failed;
-      connections may already exist, inspect before retrying
+      connections may already exist
     """
     interface_paths = common_interface_types_options.interface_paths if common_interface_types_options else []
     try:

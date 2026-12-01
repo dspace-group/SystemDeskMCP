@@ -206,13 +206,17 @@ def close_systemdesk(
 @on_com_thread
 def get_systemdesk_status() -> dict[str, Any]:
     """
-    Return current SystemDesk status.
+    Return the status of the SystemDesk instance this server is connected to.
 
-    Reports whether SystemDesk is running (COM connection established)
-    and whether a project is currently open.
+    Reports whether the server holds a COM connection to SystemDesk and whether a project
+    is open in that instance. Querying SystemDesk without a connection is not supported:
+    if start_systemdesk has not been called in this server process, running and project_open
+    are false even if SystemDesk is running, e.g. started manually or before a server restart.
+    This tool never starts SystemDesk or connects to it; call start_systemdesk to connect.
 
     Precondition: None, may be called at any time.
-    Returns running, project_open, and optional project_name and project_modified.
+    Returns running (true only while connected), project_open, and optional project_name,
+    project_file, and project_modified.
 
     Failure codes (error_type / error_code: condition): None
     """
@@ -223,6 +227,7 @@ def get_systemdesk_status() -> dict[str, Any]:
                 "running": False,
                 "project_open": False,
                 "project_name": None,
+                "project_file": None,
                 "project_modified": None,
                 "message": "SystemDesk is not running.",
             }
@@ -236,6 +241,7 @@ def get_systemdesk_status() -> dict[str, Any]:
                     "running": True,
                     "project_open": False,
                     "project_name": None,
+                    "project_file": None,
                     "project_modified": None,
                     "message": "SystemDesk is running and no project is open.",
                 }
@@ -246,6 +252,7 @@ def get_systemdesk_status() -> dict[str, Any]:
                 "running": True,
                 "project_open": True,
                 "project_name": active_project.Name,
+                "project_file": active_project.Repository,
                 "project_modified": active_project.IsModified,
                 "message": "SystemDesk is running and a project is open.",
             }
@@ -258,6 +265,7 @@ def get_systemdesk_status() -> dict[str, Any]:
                 "running": False,
                 "project_open": False,
                 "project_name": None,
+                "project_file": None,
                 "project_modified": None,
                 "message": "SystemDesk is not running.",
             }

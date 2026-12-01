@@ -32,7 +32,7 @@ from systemdesk_mcp.runtime import get_active_project, get_app, logged, on_com_t
 @logged
 @on_com_thread
 def create_project(
-    project_path: Annotated[str, Field(
+    project_directory: Annotated[str, Field(
         min_length=1,
         pattern=ABSOLUTE_PATH_PATTERN,
         description=(
@@ -51,10 +51,10 @@ def create_project(
     )],
 ) -> dict[str, Any]:
     """
-    Create a new SystemDesk project at the specified path.
+    Create a new SystemDesk project in the specified directory.
 
     The project directory is created automatically if it does not exist.
-    The resulting project file will be located at <project_path>/<project_name>.sdp.
+    The resulting project file will be located at <project_directory>/<project_name>.sdp.
     If a project with the same name already exists, it will be overwritten.
     Automatically closes any currently open project without saving before creating the new one,
     which can lead to data loss if the current project is not saved;
@@ -70,9 +70,9 @@ def create_project(
     try:
         app = get_app()
 
-        project_file = os.path.join(project_path, f"{project_name}.sdp")
+        project_file = os.path.join(project_directory, f"{project_name}.sdp")
 
-        os.makedirs(project_path, exist_ok=True)
+        os.makedirs(project_directory, exist_ok=True)
 
         project = app.CreateProject(project_file)
         project.Save()
@@ -247,7 +247,7 @@ def open_project(
     title="Save Project",
     annotations={
         "readOnlyHint": False,
-        "destructiveHint": False,
+        "destructiveHint": True,
         "idempotentHint": True,
         "openWorldHint": False,
     },

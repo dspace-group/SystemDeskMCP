@@ -245,7 +245,8 @@ def get_or_create_vecu(  # pylint: disable=too-many-arguments,too-many-positiona
     rte_calibration_support, rte_simulation_logging, rte_measurement_support and
     auto_configure_and_generate. They are ignored when an existing V-ECU is reused, so a reused
     V-ECU is returned unchanged (no generation is run on it). Options left unset keep the
-    defaults saved in SystemDesk; check creation_options in the response for the values used.
+    defaults saved in SystemDesk, except for options with non-null default values;
+    check creation_options in the response for the values used.
     Creation is additive: SystemDesk creates the V-ECU elements in a new package and never
     overwrites existing elements, even if system_name or vecu_name clash with existing names.
     Repeated calls: with vecu_name, later calls reuse the V-ECU created by the first call.

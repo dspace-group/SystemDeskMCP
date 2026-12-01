@@ -84,7 +84,7 @@ For end-to-end smoke tests against an existing SystemDesk installation, use the
 - `start_systemdesk()`
 - `get_systemdesk_status()`
 - `close_systemdesk(save_project=True)`
-- `create_project(project_path, project_name)`
+- `create_project(project_directory, project_name)`
 - `open_project(project_file, timeout=60)`
 - `save_project()`
 - `close_project(save_project=True)`
@@ -168,7 +168,7 @@ Notes:
 - Return `success_response(...)` or `error_response(...)` so that every tool has the same `status` / `error_type` / `error_code` response format. Use `error_type="permanent"` (via `PermanentError`) for non-retryable failures and for the generic `except Exception` fallback; reserve `"transient"` for retryable conditions such as timeouts or blocking dialogs.
 - Use `ErrorCode.UNEXPECTED_ERROR` for the generic `except Exception` fallback. Add a stable UPPER_SNAKE_CASE `error_code` only for a distinct failure condition the client can act on: add it as a member of the `ErrorCode` enum (e.g. `FILE_NOT_FOUND = "FILE_NOT_FOUND"`), pass `ErrorCode.<MEMBER>` to `error_response(...)` or `PermanentError(message, error_code=...)`, and list it in the tool's "Failure codes" docstring section. Never rename or remove existing codes; clients depend on them.
 - Document in the docstring: purpose, preconditions, return fields, and a `Failure codes (error_type / error_code: condition):` section listing every code the tool can return.
-- Update [Usage (Tool Order)](#usage-tool-order), [Available MCP Tools](#available-mcp-tools), and, if relevant, the `instructions` string passed to `FastMCP(...)`.
+- Update [Available MCP Tools](#available-mcp-tools), and, if relevant, the `instructions` string passed to `FastMCP(...)`.
 
 ## Troubleshooting
 
@@ -181,7 +181,6 @@ Notes:
 
 - `src/systemdesk_mcp/server.py`: imports the tools package and starts the stdio server
 - `src/systemdesk_mcp/tools/`: domain-specific tool implementations
-- `src/systemdesk_mcp/tools/vecu_configuration.py`: vECU inspection, runnable mapping generation, and RTE intervention tools
 - `src/systemdesk_mcp/tools/__init__.py`: imports for domain-specific module registration
 - `src/systemdesk_mcp/mcp_app.py`: shared FastMCP instance and server instructions
 - `src/systemdesk_mcp/runtime.py`: shared COM connection, worker thread, timeouts, cleanup, and tool logging
@@ -195,4 +194,4 @@ Notes:
 ## Support
 
 For technical questions and issues related to the dSPACE MCP Servers and related GitHub repositories, please open a GitHub issue.  
-As a valued dSPACE customer, you are always welcome to contact dSPACE Support directly via http://www.dspace.com/go/supportrequest.
+As a valued dSPACE customer, you are always welcome to contact dSPACE Support directly via [http://www.dspace.com/go/supportrequest](http://www.dspace.com/go/supportrequest).

@@ -63,7 +63,8 @@ def generate_vecu_bsw(
     Failure codes (error_type / error_code: condition):
     - permanent / SYSTEMDESK_NOT_RUNNING: start_systemdesk not called
     - permanent / NO_PROJECT_OPEN: no project currently open
-    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU
+    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU;
+      the error message contains a list of available V-ECUs if any.
     - permanent / VECU_SELECTION_REQUIRED: vecu_name omitted but the project has several V-ECUs;
       ask the user to choose one of the listed V-ECUs and call again with vecu_name
     - permanent / SYSTEMDESK_OPERATION_FAILED: BSW generation reported errors (see details)
@@ -123,6 +124,7 @@ def export_vecu_fmu(
         description=(
             "Absolute local or UNC path to the directory where the FMU file will be written. "
             "Defaults to the directory of the active project file. "
+            "The directory is created if it does not exist. "
             "Example: 'C:\\Projects\\MyECU'"
         ),
     )] = None,
@@ -147,7 +149,8 @@ def export_vecu_fmu(
     Failure codes (error_type / error_code: condition):
     - permanent / SYSTEMDESK_NOT_RUNNING: start_systemdesk not called
     - permanent / NO_PROJECT_OPEN: no project currently open
-    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU
+    - permanent / VECU_NOT_FOUND: vecu_name does not exist, or the project has no V-ECU;
+      the error message contains a list of available V-ECUs if any.
     - permanent / VECU_SELECTION_REQUIRED: vecu_name omitted but the project has several V-ECUs;
       ask the user to choose one of the listed V-ECUs and call again with vecu_name
     - permanent / SYSTEMDESK_OPERATION_FAILED: export reported errors; details list them
