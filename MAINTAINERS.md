@@ -88,5 +88,6 @@ sequenceDiagram
 - [ ] All functional changes for the version have an approved and merged API review.
 - [ ] `pyproject.toml` version is set to the release version (e.g. `0.2.0`, no `a0` suffix) and merged into `main`.
 - [ ] CI passes on `main`.
+- [ ] All smoke tests pass with every supported SystemDesk version.
 - [ ] A tag and GitHub Release named `v0.2.0` with release notes exists.
 - [ ] API documentation: `0.2.0` is `active`; all previously `active` versions are `deprecated`.
